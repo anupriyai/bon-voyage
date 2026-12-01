@@ -1,7 +1,0 @@
-{
-  "indexes": [],
-  "fieldOverrides": [
-    { "collectionGroup": "directoryHospitals", "fieldPath": "searchKeys", "indexes": [{ "arrayConfig": "CONTAINS", "queryScope": "COLLECTION" }] },
-    { "collectionGroup": "directoryProviders", "fieldPath": "searchKeys", "indexes": [{ "arrayConfig": "CONTAINS", "queryScope": "COLLECTION" }] }
-  ]
-}

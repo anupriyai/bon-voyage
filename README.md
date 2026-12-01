@@ -1,32 +1,80 @@
 # bon-voyage
 RegenVen 2.0 Startup Prototype
 
-## Hospital and specialist directory
+An AI-guided care-travel journey: a family describes the situation in their own words, and an assistant turns it into a case, then walks them through records, a second opinion, hospital options, a plan and travel prep, with a named coordinator one tap away.
 
-The public `/directory` page and regular case options now read from a Firestore-backed API. Backend code, import commands, cloud/emulator setup and endpoint documentation are in [backend/README.md](backend/README.md). The real starter directory includes four hospitals and four specialists with official source links; see [backend/DATA_SOURCES.md](backend/DATA_SOURCES.md). Explicit sample cases keep the illustrative comparison flow.
+## Run it
 
-## Run locally
+```bash
+npm install
+npm run dev
+```
 
-Install dependencies with `npm install`, copy `.env.example` to `.env.local`, fill in the Firebase web configuration, and run `npm run dev`.
+Open http://localhost:3000. "Log in → Try a sample case" jumps straight into a filled-in case.
 
-## Google sign-in with Firebase
+Local development uses Webpack because the installed Turbopack development runtime still produces repeated reloads in the guided journey. `npm run launch` uses the same supported command. Use `npm run dev:turbo` only to investigate that issue; production builds are unchanged.
 
-1. Create a project in the [Firebase console](https://console.firebase.google.com/) on the **Spark (no-cost)** plan. Google/social sign-in is a no-cost Authentication feature; no Firestore, Storage, paid functions, or service account is needed for this integration. See [Firebase pricing plans](https://firebase.google.com/docs/projects/billing/firebase-pricing-plans). If you upgrade Authentication to Identity Platform, its separate limits apply (including 3,000 daily active users on Spark).
-2. Register a **Web app** in Project settings. Copy `apiKey`, `authDomain`, `projectId`, and `appId` into the matching variables in `.env.local`. These are public web configuration values, not service-account credentials.
-3. Open **Authentication > Sign-in method**, enable **Google**, select a project support email, and save.
-4. In **Authentication > Settings > Authorized domains**, add `localhost` for development and your deployed hostname for production. New Firebase projects do not add `localhost` automatically. See [Google sign-in setup](https://firebase.google.com/docs/auth/web/google-signin) and the [Authentication FAQ](https://firebase.google.com/docs/auth/faq-and-troubleshooting).
-5. Restart the development server after changing `.env.local`. For deployment, set all four `NEXT_PUBLIC_FIREBASE_*` variables **before building**; Next.js embeds them in the browser bundle.
+## The journey
 
-The login page uses Google's account picker in a popup, and Firebase persists the login across reloads. Returning users can open their existing browser-saved cases. New requests ask for sign-in before submission and belong to the Firebase user ID, independently of the contact email entered in the form. Legacy cases without a user ID match the verified Google email. Logging out clears the active case; cached email sessions from the old simulated login are ignored.
+| Route | Step |
+| --- | --- |
+| `/` | Public home page with the sample-journey globe |
+| `/explore` | Public cancer-care search; clinic listings stay hidden until verified |
+| `/destinations`, `/treatments` | Worldwide country/territory directory and treatment catalogue |
+| `/explore/trip` | Trip planner route; unavailable while no clinic offers are verified |
+| `/account/profile`, `/account/security`, `/account/data` | Encrypted profile, passkeys and sessions, planning-data export and data requests |
+| `/dev/studio` | Developer-only route and state gallery in local or protected preview environments |
+| `/start` | **Your story**: free-text (or "speak") intake. The assistant picks out details live, asks only what's missing, then shows an editable brief |
+| `/case/records` | Add files; the assistant reads, sorts and translates them and offers to handle what's missing |
+| `/case/second-opinion` | Optional specialist panel review |
+| `/case/options` | Hospitals ranked by your priorities, with "why it fits" and the trade-off |
+| `/case/flights` | Sample round-trip fares, explained picks, valid-date calendar, bounded widening and selection |
+| `/case/booking` | Fresh-price review, sample/test flight booking, holds, reconciliation and manual cancellation requests |
+| `/case/stays` | Accessible nearby stays, full rates, quotes, sample/test bookings and property fees |
+| `/case/plan` | Trip, who handles each task, AI-drafted changes ("my brother wants to come too"), approve and simulated deposit |
+| `/case/dashboard` | Ready to travel: decisions, documents, itinerary and updates |
 
-Sample cases remain available without Google sign-in. Demo sessions can only access sample cases, and are not restored on reload. Missing Firebase configuration disables Google sign-in with a setup message instead of breaking the rest of the site.
+Signed-in cases autosave to PostgreSQL with encrypted clinical payloads and audited, ownership-scoped writes. The browser keeps an account-scoped working copy; sample cases stay on this device. Development sign-in writes the latest one-time link to the private, gitignored `.bon-voyage/sign-in-link.txt` file; links do not enter ordinary server logs. Hospitals, fares, visa rules and payments remain illustrative. Real health intake is off by default. See [the legal-readiness working draft](docs/legal-readiness-draft.md) and [the roadmap](docs/implementation-roadmap.md).
 
-### Data scope
+Developer QA studio access requires `DEV_STUDIO_ENABLED=true`, a signed-in developer role, and a local or protected preview environment. A verified existing coordinator or developer can grant that role through `node --env-file=.env.local tooling/grantDeveloper.mjs <operator-user-id> <verified-target-email>`. The command refuses self-grants and produces an audited role change. The first operator must be provisioned through a separately reviewed owner procedure; there is no browser role-creation flow. The studio is 404 in production.
 
-Authentication is real; case data remains in this prototype's `localStorage`. Cases do not sync across browsers or devices. Client-side ownership checks support the prototype UI and do not secure local data against someone with access to the browser. A production backend must verify Firebase ID tokens and enforce ownership on every data operation before storing real patient records.
+## Organization
 
-### Verification
+See [CLAUDE.md](CLAUDE.md) for the domain map, dependency rules and working agreements.
 
-The Firebase 12 SDK and its app peers are pinned to versions compatible with Node 22. The gRPC and UUID overrides patch transitive SDK dependencies.
+- `app/`: thin Next.js routes, metadata and site-wide CSS.
+- `domains/`: account, case, marketing, providers, records, pricing and travel capabilities.
+- `shared/`: UI and infrastructure used across domains.
+- `docs/`: design specifications and implementation plans.
+- `public/`: static assets.
+- `tooling/`: launcher and database/test configuration.
+- `.vscode/`: editor settings that hide generated files and dependency folders.
 
-Run `npm test`, `npx tsc --noEmit`, and `npm run build`. With Firebase configured, verify Google login, reload persistence, logout, switching accounts, and starting a new request while signed out (answers should survive the sign-in round trip). Check that contact email can differ from the Google email without losing access. Try the sample case without configuration, and confirm that a demo session cannot open a real case. A real Google consent flow needs your Firebase project configuration and an authorized domain.
+Package manifests, Next/TypeScript configuration, environment files and project instructions stay at root for standard tool discovery. TypeScript cache lives under `.next/cache/`.
+
+Use `npm run launch` for the full local stack, `npm run launch:status` to inspect it, and `npm run launch:stop` to stop it. Database and test npm commands load their configs from `tooling/`.
+
+The nested `bon-voyage/` directory is a legacy clone and is not part of the active app.
+
+## Assistant
+
+Scripted behavior lives in `domains/case/model/assistant.ts`. The API route delegates to `domains/case/assistantHandler.ts`, using the provider port in `shared/lib/ai`.
+
+AI is opt-in: set `AI_PROVIDER` explicitly to `ollama` or `claude`, along with the corresponding settings listed in `.env.example`. With no provider configured, or when a model fails, the assistant uses scripted answers. The browser client is `domains/case/assistantClient.ts`.
+
+## Validation
+
+```bash
+python3 tooling/testDatabase.py
+python3 tooling/testDatabase.py --command node tooling/smokeCase.mjs
+python3 tooling/testDatabase.py --command node tooling/smokeAccount.mjs
+npm run build
+```
+
+For the guided mobile intake, save-recovery, plan and generated-price-alert browser checks:
+
+```bash
+PLAYWRIGHT_MODULE=/absolute/path/to/playwright/index.mjs python3 tooling/testDatabase.py --command node tooling/smokeCase.mjs --ui --webpack
+```
+
+The disposable runner invokes `npm test` with ephemeral database settings and never loads the development database credentials. Public Explore now shows cancer care topics and all countries, with fictional clinic listings hidden until independent verification. The guided origin selector includes every country and territory. The earlier public Explore and guided-journey browser matrices passed on the documented local Webpack path; [journey acceptance](docs/journey-acceptance-qa.md) records the development reload limitation. The local implementation reaches phase 10 with mocks and test adapters; phase 9/live booking remains blocked. See [the handoff](docs/implementation-handoff.md) for exact completion status and [production readiness](docs/production-readiness.md) for manual gates.
