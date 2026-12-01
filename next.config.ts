@@ -10,6 +10,9 @@ const csp = [
 ].join("; ");
 const nextConfig: NextConfig = {
   distDir: process.env.BON_VOYAGE_ISOLATED_TESTS === "1" ? ".next-isolated" : ".next",
+  experimental: {
+    agentUpgrade: "security",
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },
