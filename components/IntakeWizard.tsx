@@ -15,7 +15,7 @@ import {
   TIMELINES,
   type Intake,
 } from "@/lib/data";
-import { useCase } from "@/lib/store";
+import { ownedBy, useCase } from "@/lib/store";
 import { MultiChoice, SingleChoice } from "./Choices";
 import FlowHeader from "./FlowHeader";
 import PriorityRanker from "./PriorityRanker";
@@ -284,7 +284,7 @@ function StepFive({ i, set }: { i: Intake; set: SetIntake }) {
 }
 
 export default function IntakeWizard() {
-  const { state, ready, hasActive, session, update, setIntake, loadSample, startDraft, signIn } = useCase();
+  const { state, ready, hasActive, session, update, setIntake, loadSample, startDraft } = useCase();
   const router = useRouter();
   const [step, setStep] = useState(1);
   const [mode, setMode] = useState<"pending" | "edit" | "new">("pending");
@@ -299,7 +299,7 @@ export default function IntakeWizard() {
     const q = new URLSearchParams(window.location.search);
     const wanted = Number(q.get("step"));
     if (q.get("edit") === "1") {
-      if (!(hasActive && state.complete)) {
+      if (!(hasActive && session && ownedBy(state, session.email, session.uid))) {
         router.replace(session ? "/account" : "/login");
         return;
       }
@@ -311,7 +311,7 @@ export default function IntakeWizard() {
     // Reuses an unfinished request if there is one, so answers are never lost.
     startDraft();
     setMode("new");
-  }, [ready, mode, hasActive, state.complete, session, router, startDraft]);
+  }, [ready, mode, hasActive, state, session, router, startDraft]);
 
   useEffect(() => {
     if (mode !== "new" || inited) return;
@@ -358,8 +358,13 @@ export default function IntakeWizard() {
       go(step + 1);
       return;
     }
+    if (!session || (session.uid === "demo" && !state.sample)) {
+      router.push("/login?next=/start");
+      return;
+    }
     update((s) => ({
       ...s,
+      ownerId: session.uid === "demo" ? undefined : session.uid,
       complete: true,
       createdAt: s.createdAt ?? new Date().toISOString(),
       draftStep: TOTAL,
@@ -370,7 +375,6 @@ export default function IntakeWizard() {
         email: s.intake.email.trim(),
       },
     }));
-    signIn(intake.email);
     router.push(edit ? "/case/about" : "/case/records");
   };
 
@@ -431,7 +435,7 @@ export default function IntakeWizard() {
             Back
           </button>
           <button type="button" className="btn btn-primary" onClick={next}>
-            {step < TOTAL ? "Continue" : edit ? "Save changes" : "Save and add records"}
+            {step < TOTAL ? "Continue" : edit ? "Save changes" : !session || session.uid === "demo" ? "Sign in to save request" : "Save and add records"}
           </button>
         </div>
         <p className="wiz-foot">

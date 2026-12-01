@@ -10,6 +10,11 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { onAuthStateChanged, signOut } from "firebase/auth";
+import { authErrorMessage, firebaseAuth, firebaseConfigured, signInWithGoogle } from "./firebase";
+import { normEmail, ownedBy } from "./case-access";
+import type { HospitalSelection } from "./directory-types";
+export { normEmail, ownedBy } from "./case-access";
 import {
   DEFAULT_PRIORITIES,
   emptyIntake,
@@ -54,6 +59,8 @@ export interface ApprovedChange {
 
 export interface CaseState {
   id: string;
+  ownerId?: string;
+  directoryHospital?: HospitalSelection | null;
   updatedAt: string;
   intake: Intake;
   draftStep: number;
@@ -187,8 +194,13 @@ export function recordProgress(state: CaseState, now: Date) {
 
 /* ---------- Accounts and saved cases ---------- */
 
+interface Session {
+  email: string;
+  uid: string;
+}
+
 interface Store {
-  session: { email: string } | null;
+  session: Session | null;
   activeId: string | null;
   cases: Record<string, CaseState>;
 }
@@ -196,16 +208,15 @@ interface Store {
 const emptyStore = (): Store => ({ session: null, activeId: null, cases: {} });
 const EMPTY_CASE = initialState();
 
-export const normEmail = (e: string) => e.trim().toLowerCase();
 const uid = () => `c_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
-
-/** A case belongs to whoever's email is on it. Unfinished drafts have no owner yet. */
-export function ownedBy(c: CaseState, email: string): boolean {
-  return c.complete && normEmail(c.intake.email) === normEmail(email);
-}
 
 /** Where to drop someone back into a case: the furthest step they have reached. */
 export function resumePath(c: CaseState): string {
+  if (!c.sample) {
+    if (c.directoryHospital) return "/case/plan";
+    if (c.secondOpinionAt || Object.values(c.records).some((r) => r.files.length > 0)) return "/case/options";
+    return "/case/records";
+  }
   if (c.planApprovedAt) return "/case/dashboard";
   if (c.chosenId) return "/case/plan";
   if (c.secondOpinionAt) return "/case/options";
@@ -224,8 +235,9 @@ interface Ctx {
   state: CaseState;
   hasActive: boolean;
   ready: boolean;
-  session: { email: string } | null;
-  /** Finished cases belonging to the signed-in email, newest first. */
+  session: Session | null;
+  authError: string | null;
+  /** Finished cases belonging to the signed-in user, newest first. */
   myCases: CaseState[];
   /** The unfinished request in this browser, if the person has started filling one in. */
   draft: CaseState | null;
@@ -236,11 +248,8 @@ interface Ctx {
   startDraft: (prefill?: Partial<Intake>, fresh?: boolean) => void;
   openCase: (id: string) => void;
   deleteCase: (id: string) => void;
-  /** Sign in with an email that has saved cases. Returns the cases found (empty means no sign-in). */
-  login: (email: string) => CaseState[];
-  /** Create the session once a request has been submitted. */
-  signIn: (email: string) => void;
-  logout: () => void;
+  login: () => Promise<void>;
+  logout: () => Promise<void>;
   loadSample: () => void;
   chatOpen: boolean;
   chatDraft: string;
@@ -254,6 +263,7 @@ const CaseContext = createContext<Ctx | null>(null);
 export function CaseProvider({ children }: { children: ReactNode }) {
   const [store, setStore] = useState<Store>(emptyStore);
   const [ready, setReady] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatDraft, setChatDraft] = useState("");
   const timers = useRef<number[]>([]);
@@ -267,20 +277,51 @@ export function CaseProvider({ children }: { children: ReactNode }) {
         for (const [id, c] of Object.entries(parsed.cases ?? {})) {
           cases[id] = { ...initialState(id), ...c, id, intake: { ...emptyIntake(), ...(c.intake ?? {}) } };
         }
-        setStore({ session: parsed.session ?? null, activeId: parsed.activeId ?? null, cases });
+        // Never restore a simulated or cached identity from browser storage.
+        setStore({ session: null, activeId: parsed.activeId ?? null, cases });
       }
     } catch {
       // Ignore unreadable or blocked storage; the app works without it.
     }
-    setReady(true);
+    let unsubscribe = () => {};
+    if (firebaseConfigured) {
+      try {
+        unsubscribe = onAuthStateChanged(firebaseAuth(), (user) => {
+          const session = user?.email && user.emailVerified
+            ? { email: normEmail(user.email), uid: user.uid }
+            : null;
+          setStore((st) => {
+            const found = session
+              ? Object.values(st.cases).filter((c) => ownedBy(c, session.email, session.uid))
+              : [];
+            const current = found.find((c) => c.id === st.activeId);
+            const active = st.activeId ? st.cases[st.activeId] : undefined;
+            const activeDraft = active && !active.complete ? active.id : null;
+            return { ...st, session, activeId: current?.id ?? activeDraft ?? (found.length === 1 ? found[0].id : null) };
+          });
+          setReady(true);
+        }, (error) => {
+          setAuthError(authErrorMessage(error));
+          setReady(true);
+        });
+      } catch (error) {
+        setAuthError(authErrorMessage(error));
+        setReady(true);
+      }
+    } else {
+      setReady(true);
+    }
     const pending = timers.current;
-    return () => pending.forEach((t) => window.clearTimeout(t));
+    return () => {
+      unsubscribe();
+      pending.forEach((t) => window.clearTimeout(t));
+    };
   }, []);
 
   useEffect(() => {
     if (!ready) return;
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(store));
+      window.localStorage.setItem(KEY, JSON.stringify({ ...store, session: null }));
     } catch {
       // Storage full or blocked.
     }
@@ -343,25 +384,23 @@ export function CaseProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const login = useCallback(
-    (email: string) => {
-      const e = normEmail(email);
-      const found = Object.values(store.cases)
-        .filter((c) => ownedBy(c, e))
-        .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
-      if (found.length > 0) {
-        setStore((st) => ({ ...st, session: { email: e }, activeId: found.length === 1 ? found[0].id : null }));
-      }
-      return found;
-    },
-    [store.cases],
-  );
+  const login = useCallback(async () => {
+    setAuthError(null);
+    const result = await signInWithGoogle();
+    if (!result.user.email || !result.user.emailVerified) {
+      await signOut(firebaseAuth());
+      throw new Error("A verified email is required.");
+    }
+  }, []);
 
-  const signIn = useCallback(
-    (email: string) => setStore((st) => ({ ...st, session: { email: normEmail(email) } })),
-    [],
-  );
-  const logout = useCallback(() => {
+  const logout = useCallback(async () => {
+    setAuthError(null);
+    try {
+      if (firebaseConfigured) await signOut(firebaseAuth());
+    } catch (error) {
+      setAuthError(authErrorMessage(error));
+      throw error;
+    }
     setChatOpen(false);
     setStore((st) => ({ ...st, session: null, activeId: null }));
   }, []);
@@ -372,9 +411,9 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       const email = st.session?.email ?? "omar@example.com";
       return {
         ...st,
-        session: st.session ?? { email },
+        session: st.session ?? { email, uid: "demo" },
         activeId: id,
-        cases: { ...st.cases, [id]: sampleState(id, email) },
+        cases: { ...st.cases, [id]: { ...sampleState(id, email), ownerId: st.session?.uid !== "demo" ? st.session?.uid : undefined } },
       };
     });
   }, []);
@@ -411,10 +450,10 @@ export function CaseProvider({ children }: { children: ReactNode }) {
   );
 
   const myCases = useMemo(() => {
-    const email = store.session?.email;
-    if (!email) return [];
+    const session = store.session;
+    if (!session) return [];
     return Object.values(store.cases)
-      .filter((c) => ownedBy(c, email))
+      .filter((c) => ownedBy(c, session.email, session.uid))
       .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
   }, [store.cases, store.session]);
 
@@ -429,6 +468,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       hasActive: !!active,
       ready,
       session: store.session,
+      authError,
       myCases,
       draft,
       update,
@@ -438,7 +478,6 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       openCase,
       deleteCase,
       login,
-      signIn,
       logout,
       loadSample,
       chatOpen,
@@ -447,7 +486,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
       closeChat,
       sendChat,
     }),
-    [state, active, ready, store.session, myCases, draft, update, patch, setIntake, startDraft, openCase, deleteCase, login, signIn, logout, loadSample, chatOpen, chatDraft, openChat, closeChat, sendChat],
+    [state, active, ready, store.session, authError, myCases, draft, update, patch, setIntake, startDraft, openCase, deleteCase, login, logout, loadSample, chatOpen, chatDraft, openChat, closeChat, sendChat],
   );
 
   return <CaseContext.Provider value={value}>{children}</CaseContext.Provider>;
@@ -465,11 +504,11 @@ export function useCaseModel() {
   const { intake, chosenId, chosenAt, owners } = state;
 
   return useMemo(() => {
-    const matched = matchedOptions(intake);
-    const all = evaluateAll(intake);
+    const matched = state.sample ? matchedOptions(intake) : { options: [], widened: false };
+    const all = state.sample ? evaluateAll(intake) : [];
     const chosen = all.find((o) => o.hospital.id === chosenId) ?? null;
     const plan = chosen && chosenAt ? buildPlan(intake, chosen, chosenAt) : null;
     const impact = chosen && plan ? planImpact(chosen, plan, owners) : null;
     return { options: matched.options, widened: matched.widened, chosen, plan, impact };
-  }, [intake, chosenId, chosenAt, owners]);
+  }, [intake, chosenId, chosenAt, owners, state.sample]);
 }

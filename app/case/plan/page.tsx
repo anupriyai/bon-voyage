@@ -1,4 +1,5 @@
 "use client";
+import DirectoryCasePlan from "@/components/DirectoryCasePlan";
 
 import Link from "next/link";
 import { COORDINATION_FEE, COORDINATOR, SECOND_OPINION_FEE } from "@/lib/data";
@@ -211,6 +212,8 @@ function ImpactPanel({
 export default function PlanPage() {
   const { state, patch, update } = useCase();
   const { chosen, plan, impact } = useCaseModel();
+
+  if (!state.sample) return <DirectoryCasePlan />;
 
   if (!chosen || !plan || !impact) {
     return (

@@ -1,4 +1,5 @@
 "use client";
+import DirectoryCasePlan from "@/components/DirectoryCasePlan";
 
 import Link from "next/link";
 import { COORDINATOR, DX_INFO } from "@/lib/data";
@@ -24,6 +25,8 @@ const NEXT_STATUS: Record<TaskStatus, TaskStatus> = {
 export default function DashboardPage() {
   const { state, update, openChat } = useCase();
   const { chosen, plan, impact } = useCaseModel();
+
+  if (!state.sample) return <DirectoryCasePlan />;
 
   if (!chosen || !plan || !impact) {
     return (

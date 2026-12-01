@@ -10,6 +10,7 @@ import { resumePath, useCase, type CaseState } from "@/lib/store";
 import { hospitalLabel, recordProgressLabel } from "@/lib/summary";
 
 function stage(c: CaseState): string {
+  if (!c.sample) return c.directoryHospital ? `Hospital shortlisted · ${hospitalLabel(c)}` : recordProgressLabel(c);
   if (c.planApprovedAt) return `Plan approved · ${hospitalLabel(c)}`;
   if (c.chosenId) return `Planning · ${hospitalLabel(c)}`;
   if (c.secondOpinionAt) return "Second opinion requested · compare options next";

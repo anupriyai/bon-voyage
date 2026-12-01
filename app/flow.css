@@ -2054,6 +2054,17 @@
 
 
 /* ---------- Accounts ---------- */
+.directory { display: grid; gap: 22px; }
+.directory-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.directory-filters select { width: 100%; padding: 12px; border: 1px solid var(--line, #d7dfdb); border-radius: 8px; background: white; font: inherit; color: inherit; }
+.directory-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.directory-card { display: flex; flex-direction: column; gap: 14px; }
+.directory-card h3 { font-size: 1.35rem; }
+.directory-sources { margin-top: auto; font-size: 0.85rem; }
+.directory-sources a { color: var(--teal); text-decoration: underline; }
+.directory-sources span { display: block; margin-top: 5px; }
+.directory-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+@media (max-width: 700px) { .directory-filters, .directory-grid { grid-template-columns: 1fr; } }
 .link-plain {
   background: none;
   border: 0;

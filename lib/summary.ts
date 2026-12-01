@@ -3,6 +3,7 @@ import { plural } from "./format";
 import { recordProgress, type CaseState } from "./store";
 
 export function hospitalLabel(c: CaseState): string {
+  if (!c.sample) return c.directoryHospital ? `${c.directoryHospital.name}, ${c.directoryHospital.city}` : "";
   const h = c.chosenId ? HOSPITAL_BY_ID[c.chosenId] : null;
   return h ? `${h.name}, ${h.city}` : "";
 }

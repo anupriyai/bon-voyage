@@ -3,6 +3,7 @@ import HeaderAuth from "./HeaderAuth";
 import { LogoMark } from "./Icons";
 
 const links = [
+  { href: "/directory", label: "Find hospitals" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#what-you-get", label: "What you get" },
   { href: "#caregivers", label: "For caregivers" },

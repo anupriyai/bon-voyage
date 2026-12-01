@@ -28,6 +28,15 @@ yarn-error.log*
 .env*.local
 .env
 
+# Firebase tooling and private server credentials
+/.firebase/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+/backend/secrets/
+*service-account*.json
+*firebase-adminsdk*.json
+
 # vercel
 .vercel
 

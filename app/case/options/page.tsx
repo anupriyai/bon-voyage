@@ -15,6 +15,7 @@ import {
 import { usd } from "@/lib/format";
 import { useCase, useCaseModel } from "@/lib/store";
 import PriorityRanker from "@/components/PriorityRanker";
+import DirectoryCaseOptions from "@/components/DirectoryCaseOptions";
 
 function BudgetBadge({ o }: { o: OptionResult }) {
   if (o.budget.status === "unknown") return <span className="chip-s chip-muted">Budget not set</span>;
@@ -31,6 +32,8 @@ export default function OptionsPage() {
   const patient = firstName(state.intake.patientName) || "the patient";
   const weights = priorityWeights(state.intake.priorities);
   const insured = state.intake.insurance === "partial" || state.intake.insurance === "program";
+
+  if (!state.sample) return <DirectoryCaseOptions />;
 
   const choose = (o: OptionResult) => {
     const id = o.hospital.id;

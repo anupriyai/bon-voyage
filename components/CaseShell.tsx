@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { COORDINATOR } from "@/lib/data";
 import { caseTitle, managedLine } from "@/lib/engine";
-import { normEmail, recordProgress, useCase } from "@/lib/store";
+import { ownedBy, recordProgress, useCase } from "@/lib/store";
 import CoordinatorChat from "./CoordinatorChat";
 import FlowHeader from "./FlowHeader";
 import { ChatIcon, CheckIcon } from "./Icons";
@@ -25,9 +25,9 @@ export default function CaseShell({ children }: { children: ReactNode }) {
   const path = usePathname();
   const router = useRouter();
   const allowed =
-    ready && !!session && hasActive && state.complete && normEmail(state.intake.email) === session.email;
+    ready && !!session && hasActive && ownedBy(state, session.email, session.uid);
 
-  // Cases are private to the signed-in email: send everyone else to log in, or to their list of cases.
+  // Check the active case against the authenticated identity before rendering it.
   useEffect(() => {
     if (!ready) return;
     if (!session) router.replace(`/login?next=${encodeURIComponent(path)}`);
@@ -50,7 +50,7 @@ export default function CaseShell({ children }: { children: ReactNode }) {
     "/case/about": true,
     "/case/records": progress.missing === 0 && progress.translating === 0,
     "/case/second-opinion": !!state.secondOpinionAt,
-    "/case/options": !!state.chosenId,
+    "/case/options": state.sample ? !!state.chosenId : !!state.directoryHospital,
     "/case/plan": !!state.planApprovedAt,
     "/case/dashboard": false,
   };
@@ -93,9 +93,10 @@ export default function CaseShell({ children }: { children: ReactNode }) {
       </div>
       <main className="container case-main">{children}</main>
       <p className="container sample-note">
-        Prototype — specialists, hospitals, prices and visa rules shown here are illustrative sample data. No payment is
-        taken and nothing is booked with a real provider.
-        {state.sample && " You are viewing a sample case."}
+        {state.sample
+          ? "Sample case — specialists, hospitals, prices and visa rules in this case are illustrative."
+          : "Hospital and specialist profiles link to their sources. Case records and coordination features remain a local prototype."}
+        {" "}No payment is taken and nothing is booked with a provider.
       </p>
       <CoordinatorChat />
     </>

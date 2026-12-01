@@ -23,6 +23,12 @@ export default function SecondOpinionPage() {
   const progress = recordProgress(state, new Date());
   const gaps = progress.missing;
 
+  if (!state.sample) return <div className="page">
+    <h2 className="page-title">Find a specialist for a second opinion</h2>
+    <p className="page-lede">Explore oncology teams in the sourced directory. Contact the hospital directly to confirm whether it offers remote second opinions, what records it needs, and its fee.</p>
+    <Link href="/case/options" className="btn btn-primary">Browse hospitals and specialists</Link>
+  </div>;
+
   return (
     <div className="page">
       <h2 className="page-title">Get a remote second opinion</h2>

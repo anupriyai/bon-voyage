@@ -14,14 +14,27 @@
   "author": "",
   "private": true,
   "scripts": {
+    "test": "node --experimental-strip-types --test tests/auth.test.mjs tests/backend.test.mjs",
+    "db:seed": "node --env-file-if-exists=.env.local --experimental-strip-types backend/scripts/import-directory.ts",
+    "db:grant-admin": "node --env-file-if-exists=.env.local --experimental-strip-types backend/scripts/grant-directory-admin.ts",
+    "db:import-trials": "node --env-file-if-exists=.env.local --experimental-strip-types backend/scripts/import-trials.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start"
   },
   "dependencies": {
-    "next": "^16.4.2",
+    "firebase": "~12.19.0",
+    "firebase-admin": "^13.10.0",
+    "next": "^16.4.6",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "@firebase/app": "0.16.2",
+    "@firebase/app-compat": "0.5.18",
+    "uuid": "^11.1.1",
+    "@grpc/grpc-js": "^1.13.6"
   },
   "devDependencies": {
     "@types/node": "^26.6.5",
