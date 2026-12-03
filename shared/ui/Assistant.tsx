@@ -61,7 +61,7 @@ export function AssistantIdentity({ status, busy, mode }: { status: string; busy
               letterSpacing: "0.08em",
               padding: "2px 7px",
               borderRadius: 6,
-              background: "rgba(111,208,195,0.18)",
+              background: "rgba(179,198,222,0.18)",
               color: "var(--teal-ink)",
             }}
           >
@@ -142,7 +142,7 @@ export function StepDots({ step, total }: { step: number; total: number }) {
   return (
     <span className="dots" aria-label={`Step ${step + 1} of ${total}`}>
       {Array.from({ length: total }, (_, i) => (
-        <span key={i} style={{ width: i === step ? 26 : 8, background: i <= step ? "var(--mint)" : "rgba(20,45,59,0.2)" }} />
+        <span key={i} style={{ width: i === step ? 26 : 8, background: i <= step ? "var(--mint)" : "rgba(58,31,43,0.2)" }} />
       ))}
     </span>
   );
@@ -153,7 +153,7 @@ export function ProgressRow({ title, desc, state }: { title: string; desc?: stri
   return (
     <li
       className="check-row"
-      style={{ opacity: state === "wait" ? 0.4 : 1, background: state === "wait" ? "transparent" : "rgba(20,45,59,0.06)" }}
+      style={{ opacity: state === "wait" ? 0.4 : 1, background: state === "wait" ? "transparent" : "rgba(58,31,43,0.06)" }}
     >
       <span aria-hidden="true" className="check-icon">
         {state === "done" && (

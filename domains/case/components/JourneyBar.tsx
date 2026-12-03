@@ -45,7 +45,7 @@ export function PhaseList({ active, sub = "", links = true }: { active: number; 
           const style = {
             fontWeight: i === active ? 700 : 500,
             color: i <= active ? "var(--navy)" : "var(--muted-2)",
-            background: i === active ? "rgba(20,45,59,0.08)" : "transparent",
+            background: i === active ? "rgba(58,31,43,0.08)" : "transparent",
           };
           const inner = (
             <>
@@ -56,8 +56,8 @@ export function PhaseList({ active, sub = "", links = true }: { active: number; 
                   height: 10,
                   borderRadius: 999,
                   flex: "none",
-                  background: i < active ? "var(--mint)" : i === active ? "var(--sand)" : "rgba(20,45,59,0.22)",
-                  boxShadow: i === active ? "0 0 0 4px rgba(243,174,120,0.22)" : "none",
+                  background: i < active ? "var(--mint)" : i === active ? "var(--sand)" : "rgba(58,31,43,0.22)",
+                  boxShadow: i === active ? "0 0 0 4px rgba(227,196,143,0.22)" : "none",
                 }}
               />
               {p.label}
@@ -120,7 +120,7 @@ export default function JourneyBar({ active }: { active: number }) {
             className="pill-btn"
             onClick={() => openChat()}
             aria-label={`Message ${firstName(COORDINATOR.name)}, your coordinator`}
-            style={{ padding: "0 14px 0 5px", background: "rgba(20,45,59,0.06)" }}
+            style={{ padding: "0 14px 0 5px", background: "rgba(58,31,43,0.06)" }}
           >
             <span className="avatar" aria-hidden="true" style={{ position: "relative", width: 32, height: 32, background: "var(--sand)", fontSize: 13 }}>
               {COORDINATOR.initials}
@@ -198,7 +198,7 @@ export function CoordinatorDrawer({ stage }: { stage: string }) {
 
   return (
       <dialog ref={dialog} aria-label={`Message ${COORDINATOR.name}`} className="drawer" onCancel={(event) => { event.preventDefault(); closeChat(); }} onClick={(event) => { if (event.target === dialog.current) closeChat(); }}>
-        <div style={{ padding: 20, display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(20,45,59,0.1)" }}>
+        <div style={{ padding: 20, display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid rgba(58,31,43,0.1)" }}>
           <span className="avatar" aria-hidden="true" style={{ width: 48, height: 48, background: "var(--sand)" }}>
             {COORDINATOR.initials}
           </span>
@@ -210,7 +210,7 @@ export function CoordinatorDrawer({ stage }: { stage: string }) {
             type="button"
             onClick={closeChat}
             aria-label="Close"
-            style={{ marginLeft: "auto", width: 44, height: 44, borderRadius: 999, border: 0, background: "rgba(20,45,59,0.1)", color: "var(--navy)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}
+            style={{ marginLeft: "auto", width: 44, height: 44, borderRadius: 999, border: 0, background: "rgba(58,31,43,0.1)", color: "var(--navy)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}
           >
             <Close />
           </button>
@@ -228,7 +228,7 @@ export function CoordinatorDrawer({ stage }: { stage: string }) {
                     padding: "10px 14px",
                     borderRadius: 16,
                     fontSize: 15,
-                    background: m.from === "you" ? "var(--sage)" : "rgba(20,45,59,0.08)",
+                    background: m.from === "you" ? "var(--sage)" : "rgba(58,31,43,0.08)",
                   }}
                 >
                   {m.text}
@@ -251,7 +251,7 @@ export function CoordinatorDrawer({ stage }: { stage: string }) {
             </div>
           ) : (
             <>
-              <div style={{ padding: 16, borderRadius: 18, background: "rgba(20,45,59,0.06)", border: "1px solid rgba(20,45,59,0.12)" }}>
+              <div style={{ padding: 16, borderRadius: 18, background: "rgba(58,31,43,0.06)", border: "1px solid rgba(58,31,43,0.12)" }}>
                 <div className="eyebrow" style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--teal-ink)", letterSpacing: "0.08em" }}>
                   <Sparkle size={14} />
                   Brief {hala} will see · AI draft
@@ -281,12 +281,12 @@ export function CoordinatorDrawer({ stage }: { stage: string }) {
                   onChange={(e) => setMsg(e.target.value)}
                   rows={4}
                   placeholder="Ask anything, in Arabic or English"
-                  style={{ borderRadius: 16, border: "1.5px solid rgba(20,45,59,0.2)", background: "rgba(20,45,59,0.06)", font: "inherit", fontSize: 16, fontWeight: 400, padding: "12px 14px", resize: "vertical", color: "var(--navy)" }}
+                  style={{ borderRadius: 16, border: "1.5px solid rgba(58,31,43,0.2)", background: "rgba(58,31,43,0.06)", font: "inherit", fontSize: 16, fontWeight: 400, padding: "12px 14px", resize: "vertical", color: "var(--navy)" }}
                 />
               </label>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {QUICK.map((q) => (
-                  <button key={q} type="button" className="bv-chip" onClick={() => setMsg(q)} style={{ minHeight: 40, padding: "6px 12px", borderRadius: 999, border: "1.5px solid rgba(20,45,59,0.18)", background: "transparent", color: "var(--navy)", fontSize: 14, cursor: "pointer" }}>
+                  <button key={q} type="button" className="bv-chip" onClick={() => setMsg(q)} style={{ minHeight: 40, padding: "6px 12px", borderRadius: 999, border: "1.5px solid rgba(58,31,43,0.18)", background: "transparent", color: "var(--navy)", fontSize: 14, cursor: "pointer" }}>
                     {q}
                   </button>
                 ))}

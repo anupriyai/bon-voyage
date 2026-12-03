@@ -126,9 +126,9 @@ export default function PlanPage() {
           {step === 0 && o.route.mode === "flight" && <p><Link href="/case/flights" className="btn btn-outline">Compare flights</Link></p>}
           {step === 0 && (
             <div style={{ marginTop: 22, display: "flex", flexWrap: "wrap", gap: 16, alignItems: "stretch" }}>
-              <div style={{ flex: "1 1 320px", minWidth: 0, maxWidth: 440, position: "relative", borderRadius: 28, background: "var(--surface-tint)", border: "1px solid rgba(20,45,59,0.1)", padding: 6 }}>
+              <div style={{ flex: "1 1 320px", minWidth: 0, maxWidth: 440, position: "relative", borderRadius: 28, background: "var(--surface-tint)", border: "1px solid rgba(58,31,43,0.1)", padding: 6 }}>
                 <Globe routes={[{ a: [origin.lon ?? 35.85, origin.lat ?? 32.55], b: [o.hospital.lon, o.hospital.lat], aLabel: originCity, bLabel: o.hospital.city }]} active={0} plane={fl} showAll={false} />
-                <span style={{ position: "absolute", left: 16, bottom: 14, padding: "6px 12px", borderRadius: 999, background: "rgba(255,255,255,0.94)", color: "var(--navy)", border: "1px solid rgba(20,45,59,0.18)", fontSize: 14 }}>{o.route.label}</span>
+                <span style={{ position: "absolute", left: 16, bottom: 14, padding: "6px 12px", borderRadius: 999, background: "rgba(255,255,255,0.94)", color: "var(--navy)", border: "1px solid rgba(58,31,43,0.18)", fontSize: 14 }}>{o.route.label}</span>
               </div>
               <ol style={{ flex: "1 1 220px", minWidth: 0, margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 {keyDates.map((k, n) => (
@@ -149,7 +149,7 @@ export default function PlanPage() {
                   const self = ownerOf(t, state.owners) === "self";
                   const d = taskDelta(t).exp;
                   return (
-                    <li key={t.id} className="bv-in" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", padding: "12px 14px", borderRadius: 16, background: "rgba(20,45,59,0.05)", border: "1px solid rgba(20,45,59,0.1)", boxShadow: `inset 3px 0 0 ${self ? "var(--sand)" : "var(--mint)"}`, animationDelay: `${n * 0.05}s` }}>
+                    <li key={t.id} className="bv-in" style={{ display: "flex", flexWrap: "wrap", gap: 12, alignItems: "center", padding: "12px 14px", borderRadius: 16, background: "rgba(58,31,43,0.05)", border: "1px solid rgba(58,31,43,0.1)", boxShadow: `inset 3px 0 0 ${self ? "var(--sand)" : "var(--mint)"}`, animationDelay: `${n * 0.05}s` }}>
                       <div style={{ flex: "1 1 260px", minWidth: 0 }}>
                         <div style={{ fontSize: 13, color: "var(--muted)" }}>{PHASES.find((p) => p.id === t.phase)?.label} · due {day(t.due)}</div>
                         <div style={{ fontWeight: 500 }}>{t.title}</div>
@@ -165,7 +165,7 @@ export default function PlanPage() {
                   );
                 })}
               </ul>
-              <p key={flash} className={flash ? "bv-flash" : ""} style={{ margin: "14px 0 0", padding: "12px 16px", borderRadius: 16, background: "rgba(20,45,59,0.06)", fontSize: 15 }}>
+              <p key={flash} className={flash ? "bv-flash" : ""} style={{ margin: "14px 0 0", padding: "12px 16px", borderRadius: 16, background: "rgba(58,31,43,0.06)", fontSize: 15 }}>
                 <strong>Effect on the estimate:</strong>{" "}
                 {impact.selfCount === 0 ? "none. Bon Voyage handles every step." : `between ${signed(impact.delta.low)} and ${signed(impact.delta.high)}, plus about ${impact.hours} hours of your time.`}
               </p>
@@ -187,7 +187,7 @@ export default function PlanPage() {
               </form>
               <div style={{ marginTop: 10, display: "flex", gap: 8, flexWrap: "wrap" }}>
                 {CHANGE_CHIPS.map((c) => (
-                  <button key={c.id} type="button" className="bv-chip" onClick={() => { setAskText(c.label); propose(c.id, c.label); }} style={{ minHeight: 42, padding: "0 16px", borderRadius: 999, border: "1.5px solid rgba(20,45,59,0.2)", background: "rgba(20,45,59,0.04)", color: "var(--navy)", fontSize: 15, cursor: "pointer" }}>
+                  <button key={c.id} type="button" className="bv-chip" onClick={() => { setAskText(c.label); propose(c.id, c.label); }} style={{ minHeight: 42, padding: "0 16px", borderRadius: 999, border: "1.5px solid rgba(58,31,43,0.2)", background: "rgba(58,31,43,0.04)", color: "var(--navy)", fontSize: 15, cursor: "pointer" }}>
                     “{c.label}”
                   </button>
                 ))}
@@ -224,7 +224,7 @@ export default function PlanPage() {
                   </ul>
                   <div style={{ marginTop: 12, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", fontSize: 14 }}>
                     <strong>Waiting on:</strong>
-                    {prop.pending.map((w) => <span key={w} style={{ fontSize: 13, fontWeight: 500, padding: "3px 10px", borderRadius: 999, background: "#FCE7D6", color: "var(--rust)" }}>{w}</span>)}
+                    {prop.pending.map((w) => <span key={w} style={{ fontSize: 13, fontWeight: 500, padding: "3px 10px", borderRadius: 999, background: "#F5EAD6", color: "var(--rust)" }}>{w}</span>)}
                   </div>
                   <p style={{ margin: "8px 0 0", fontSize: 14, color: "var(--ink-mute)" }}>{prop.note}</p>
                   <div style={{ marginTop: 14, display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -264,7 +264,7 @@ export default function PlanPage() {
                   <Check size={18} style={{ color: "var(--mint)" }} />
                   <span style={{ flex: "1 1 220px" }}>{toast.text}</span>
                   {toast.undo && (
-                    <button type="button" className="btn btn-outline btn-sm" style={{ minHeight: 40, borderColor: "rgba(20,45,59,0.35)" }} onClick={() => { update((s) => ({ ...s, approved: s.approved.slice(0, -1) })); setFlash((f) => f + 1); setToast({ text: "Undone. Your draft is back to how it was.", undo: false, n: toast.n + 1 }); }}>
+                    <button type="button" className="btn btn-outline btn-sm" style={{ minHeight: 40, borderColor: "rgba(58,31,43,0.35)" }} onClick={() => { update((s) => ({ ...s, approved: s.approved.slice(0, -1) })); setFlash((f) => f + 1); setToast({ text: "Undone. Your draft is back to how it was.", undo: false, n: toast.n + 1 }); }}>
                       Undo
                     </button>
                   )}
@@ -281,19 +281,19 @@ export default function PlanPage() {
                     <div className="eyebrow" style={{ color: "var(--teal-ink)" }}>Estimate · {cur.code}</div>
                     <ul style={{ margin: "10px 0 0", padding: 0, listStyle: "none" }}>
                       {o.lines.map((l, n) => (
-                        <li key={l.id} className="bv-in" style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(20,45,59,0.08)", fontSize: 15, animationDelay: `${n * 0.06}s` }}>
+                        <li key={l.id} className="bv-in" style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(58,31,43,0.08)", fontSize: 15, animationDelay: `${n * 0.06}s` }}>
                           <span style={{ color: "var(--ink-soft)" }}>{l.label}</span>
                           <span style={{ fontWeight: 500 }}>{money(l.expected)}</span>
                         </li>
                       ))}
                       {impact.selfCount > 0 && (
-                        <li style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(20,45,59,0.08)", color: "var(--rust)", fontSize: 15 }}>
+                        <li style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(58,31,43,0.08)", color: "var(--rust)", fontSize: 15 }}>
                           <span>{impact.selfCount} steps you handle</span>
                           <span style={{ fontWeight: 500 }}>{signed(impact.delta.exp)}</span>
                         </li>
                       )}
                       {applied.map((a) => (
-                        <li key={a.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(20,45,59,0.08)", color: "var(--rust)", fontSize: 15 }}>
+                        <li key={a.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "7px 0", borderBottom: "1px solid rgba(58,31,43,0.08)", color: "var(--rust)", fontSize: 15 }}>
                           <span>{a.label}</span>
                           <span style={{ fontWeight: 500 }}>{signed(a.amount)}</span>
                         </li>
@@ -313,7 +313,7 @@ export default function PlanPage() {
                     <div style={{ fontSize: 14, color: "var(--ink-soft)" }}>Paid directly to {o.hospital.name}. Bon Voyage never holds the money.</div>
                     <div role="group" aria-label="Payment method" style={{ marginTop: 14, display: "flex", gap: 6, flexWrap: "wrap" }}>
                       {(["card", "bank"] as const).map((m) => (
-                        <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} style={{ minHeight: 42, padding: "0 14px", borderRadius: 999, fontSize: 14, fontWeight: 500, cursor: "pointer", ...(method === m ? { border: 0, background: "var(--surface-raised)", color: "var(--navy)" } : { border: "1.5px solid rgba(20,45,59,0.25)", background: "transparent", color: "var(--navy)" }) }}>
+                        <button key={m} type="button" onClick={() => setMethod(m)} aria-pressed={method === m} style={{ minHeight: 42, padding: "0 14px", borderRadius: 999, fontSize: 14, fontWeight: 500, cursor: "pointer", ...(method === m ? { border: 0, background: "var(--surface-raised)", color: "var(--navy)" } : { border: "1.5px solid rgba(58,31,43,0.25)", background: "transparent", color: "var(--navy)" }) }}>
                           {m === "card" ? "Card (sample)" : "Bank transfer (sample)"}
                         </button>
                       ))}
@@ -330,7 +330,7 @@ export default function PlanPage() {
               {pay >= 5 && (
                 <div className="card-l" style={{ marginTop: 22, display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap", maxWidth: 680 }}>
                   <span aria-hidden="true" style={{ position: "relative", display: "inline-flex", width: 64, height: 64, flex: "none" }}>
-                    <span className="bv-burst" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "rgba(25,124,120,0.35)" }} />
+                    <span className="bv-burst" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "rgba(107,32,52,0.35)" }} />
                     <span className="check-done bv-pop" style={{ position: "relative", width: 64, height: 64 }}><Check size={30} style={{ color: "#fff" }} /></span>
                   </span>
                   <div style={{ flex: "1 1 300px" }}>
@@ -374,7 +374,7 @@ export default function PlanPage() {
         </div>
         <div style={{ marginTop: 12, fontSize: 20, fontWeight: 500 }}>{o.hospital.name}</div>
         <div style={{ fontSize: 14, color: "var(--muted)" }}>{o.hospital.city} · {o.route.label}</div>
-        <div key={flash} className={flash ? "bv-flash" : ""} style={{ marginTop: 16, padding: "14px 16px", borderRadius: 18, background: "rgba(20,45,59,0.06)" }}>
+        <div key={flash} className={flash ? "bv-flash" : ""} style={{ marginTop: 16, padding: "14px 16px", borderRadius: 18, background: "rgba(58,31,43,0.06)" }}>
           <div style={{ fontSize: 13, color: "var(--muted)" }}>Expected total</div>
           <div style={{ fontSize: 30, fontWeight: 500, letterSpacing: "-0.02em" }}>{money(baseT)}</div>
           <div style={{ fontSize: 13, color: "var(--muted)" }}>Deposit {money(deposit)} · fee {money(COORDINATION_FEE)}</div>

@@ -685,10 +685,10 @@ export default function Intake() {
                 style={{
                   marginTop: 26,
                   borderRadius: 28,
-                  background: "rgba(20,45,59,0.06)",
+                  background: "rgba(58,31,43,0.06)",
                   transition: "border-color .3s ease, box-shadow .3s ease",
-                  border: `1.5px solid ${listening ? "var(--mint)" : "rgba(20,45,59,0.16)"}`,
-                  boxShadow: listening ? "0 0 0 6px rgba(111,208,195,0.12), 0 30px 60px -40px rgba(111,208,195,0.6)" : "none",
+                  border: `1.5px solid ${listening ? "var(--mint)" : "rgba(58,31,43,0.16)"}`,
+                  boxShadow: listening ? "0 0 0 6px rgba(179,198,222,0.12), 0 30px 60px -40px rgba(179,198,222,0.6)" : "none",
                 }}
               >
                 <label htmlFor="bv-story" className="sr-only">
@@ -708,7 +708,7 @@ export default function Intake() {
                 />
                 <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "8px 12px 12px 16px", flexWrap: "wrap" }}>
                   {voice ? (
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "6px 14px 6px 10px", borderRadius: 999, background: "rgba(243,174,120,0.16)", color: "var(--rust)", fontSize: 14, fontWeight: 600 }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: 10, padding: "6px 14px 6px 10px", borderRadius: 999, background: "rgba(227,196,143,0.16)", color: "var(--rust)", fontSize: 14, fontWeight: 600 }}>
                       <span aria-hidden="true" style={{ display: "inline-flex", alignItems: "center", gap: 3, height: 20 }}>
                         {[0, 0.15, 0.3, 0.45, 0.6].map((d) => (
                           <span key={d} className="bv-bar" style={{ width: 3, height: 18, borderRadius: 3, background: "var(--sand)", animationDelay: `${d}s` }} />
@@ -717,13 +717,13 @@ export default function Intake() {
                       Listening (sample voice)
                     </span>
                   ) : (
-                    <button type="button" className="pill-btn" onClick={() => { setVoice(true); setText(""); setAuto(SAMPLE_STORY); setStoryErr(false); }} style={{ borderColor: "rgba(20,45,59,0.22)" }}>
+                    <button type="button" className="pill-btn" onClick={() => { setVoice(true); setText(""); setAuto(SAMPLE_STORY); setStoryErr(false); }} style={{ borderColor: "rgba(58,31,43,0.22)" }}>
                       <Mic size={17} />
                       Speak instead
                     </button>
                   )}
                   {storyFound > 0 && (
-                    <span key={storyFound} className="bv-swap" style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 10px", borderRadius: 999, background: "rgba(111,208,195,0.14)", color: "var(--teal-ink)", fontWeight: 600, fontSize: 14 }}>
+                    <span key={storyFound} className="bv-swap" style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 10px", borderRadius: 999, background: "rgba(179,198,222,0.14)", color: "var(--teal-ink)", fontWeight: 600, fontSize: 14 }}>
                       <Sparkle size={14} />
                       {storyFound} {storyFound === 1 ? "detail" : "details"} found
                     </span>
@@ -733,7 +733,7 @@ export default function Intake() {
               <div className="bv-in bv-d4" style={{ marginTop: 18, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
                 <span style={{ fontSize: 14, color: "var(--muted)", marginRight: 4 }}>Or start with</span>
                 {STARTERS.map((s) => (
-                  <button key={s} type="button" className="bv-tile" onClick={() => { setText((t) => (t ? t.trim() + " " : "") + s + ". "); setStoryErr(false); }} style={{ minHeight: 40, padding: "6px 14px", borderRadius: 999, border: "1.5px solid rgba(20,45,59,0.16)", background: "rgba(20,45,59,0.05)", color: "var(--navy)", fontSize: 15, cursor: "pointer" }}>
+                  <button key={s} type="button" className="bv-tile" onClick={() => { setText((t) => (t ? t.trim() + " " : "") + s + ". "); setStoryErr(false); }} style={{ minHeight: 40, padding: "6px 14px", borderRadius: 999, border: "1.5px solid rgba(58,31,43,0.16)", background: "rgba(58,31,43,0.05)", color: "var(--navy)", fontSize: 15, cursor: "pointer" }}>
                     {s}
                   </button>
                 ))}
@@ -761,7 +761,7 @@ export default function Intake() {
               <ul style={{ margin: "28px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 14, fontSize: 19 }}>
                 {[`Picked out ${Math.max(storyFound, 1)} details from your story`, "Matched them to the case information specialists need", ai ? `Found ${queue.length} things left to ask` : "Working out what’s left to ask"].map((t, i) => (
                   <li key={t} className="bv-in" style={{ display: "flex", alignItems: "center", gap: 12, animationDelay: `${0.2 + i * 0.75}s` }}>
-                    <span aria-hidden="true" style={{ width: 28, height: 28, borderRadius: 999, background: "rgba(111,208,195,0.16)", color: "var(--mint)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
+                    <span aria-hidden="true" style={{ width: 28, height: 28, borderRadius: 999, background: "rgba(179,198,222,0.16)", color: "var(--mint)", display: "inline-flex", alignItems: "center", justifyContent: "center", flex: "none" }}>
                       <Check size={15} />
                     </span>
                     {t}
@@ -883,7 +883,7 @@ export default function Intake() {
           {step === "brief" && (
             <div>
               {typedTitle}
-              <div className="bv-in bv-d2" style={{ marginTop: 26, padding: "30px clamp(20px, 3vw, 32px)", borderRadius: 28, background: "rgba(20,45,59,0.06)", border: "1px solid rgba(20,45,59,0.14)" }}>
+              <div className="bv-in bv-d2" style={{ marginTop: 26, padding: "30px clamp(20px, 3vw, 32px)", borderRadius: 28, background: "rgba(58,31,43,0.06)", border: "1px solid rgba(58,31,43,0.14)" }}>
                 <p style={{ margin: 0, fontSize: "clamp(19px, 2vw, 23px)", lineHeight: 1.75, letterSpacing: "-0.005em" }}>
                   {brief.map((b, i) =>
                     b.tok ? (
@@ -893,7 +893,7 @@ export default function Intake() {
                         className="bv-tok"
                         onClick={() => editFromBrief(b.tok!)}
                         aria-label={`Change: ${b.missing ? b.tok : b.t}`}
-                        style={{ display: "inline", fontWeight: 500, color: b.missing ? "var(--rust)" : "var(--navy)", background: b.missing ? "rgba(243,174,120,0.16)" : "rgba(111,208,195,0.16)", border: 0, borderBottom: `2px solid ${b.missing ? "var(--sand)" : "var(--mint)"}`, borderRadius: "8px 8px 2px 2px", padding: "1px 6px", margin: "0 1px", cursor: "pointer", lineHeight: "inherit", fontSize: "inherit" }}
+                        style={{ display: "inline", fontWeight: 500, color: b.missing ? "var(--rust)" : "var(--navy)", background: b.missing ? "rgba(227,196,143,0.16)" : "rgba(179,198,222,0.16)", border: 0, borderBottom: `2px solid ${b.missing ? "var(--sand)" : "var(--mint)"}`, borderRadius: "8px 8px 2px 2px", padding: "1px 6px", margin: "0 1px", cursor: "pointer", lineHeight: "inherit", fontSize: "inherit" }}
                       >
                         {b.t}
                       </button>
@@ -910,7 +910,7 @@ export default function Intake() {
               {!editMode && (
                 <ol className="bv-in bv-d3" style={{ margin: "26px 0 0", padding: 0, listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
                   {[["I match partner hospitals", `and estimate all-in costs in ${cur.code}.`], ["You add records", "I sort and translate them for you."], [`${COORDINATOR.name.split(" ")[0]}, your coordinator`, "checks everything with you."]].map(([a, b], i) => (
-                    <li key={a} style={{ padding: 18, borderRadius: 20, background: "rgba(20,45,59,0.04)", border: "1px solid rgba(20,45,59,0.1)" }}>
+                    <li key={a} style={{ padding: 18, borderRadius: 20, background: "rgba(58,31,43,0.04)", border: "1px solid rgba(58,31,43,0.1)" }}>
                       <div style={{ fontSize: 13, fontWeight: 500, color: "var(--rust)", letterSpacing: "0.08em" }}>NEXT · {i + 1}</div>
                       <div style={{ marginTop: 4, fontWeight: 500 }}>{a}</div>
                       <div style={{ fontSize: 15, color: "var(--muted)" }}>{b}</div>
@@ -938,15 +938,15 @@ export default function Intake() {
               <div style={{ flex: "1 1 400px", minWidth: 0 }}>
                 <h1 className="bv-in" style={{ ...h1, fontSize: "clamp(32px, 3.6vw, 48px)" }}>Building {possessive} case</h1>
                 <p className="bv-in bv-d1" style={{ margin: "10px 0 0", color: "var(--muted)", fontSize: 18 }}>Working through it now. Everything here uses sample providers and prices.</p>
-                <div aria-hidden="true" style={{ marginTop: 22, height: 6, borderRadius: 999, background: "rgba(20,45,59,0.12)", overflow: "hidden" }}>
-                  <span style={{ display: "block", height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #197C78, #6FD0C3)", transition: "width 1s ease", width: `${Math.round((Math.min(6, build) / 6) * 100)}%` }} />
+                <div aria-hidden="true" style={{ marginTop: 22, height: 6, borderRadius: 999, background: "rgba(58,31,43,0.12)", overflow: "hidden" }}>
+                  <span style={{ display: "block", height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #6B2034, #B3C6DE)", transition: "width 1s ease", width: `${Math.round((Math.min(6, build) / 6) * 100)}%` }} />
                 </div>
                 <ol aria-live="polite" style={{ margin: "22px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                   {buildItems.map(([title, result], i) => {
                     const done = i < build;
                     const running = i === build && build < 6;
                     return (
-                      <li key={title} className="check-row" style={{ alignItems: "flex-start", opacity: i <= build ? 1 : 0.35, background: i <= build ? "rgba(20,45,59,0.05)" : "transparent" }}>
+                      <li key={title} className="check-row" style={{ alignItems: "flex-start", opacity: i <= build ? 1 : 0.35, background: i <= build ? "rgba(58,31,43,0.05)" : "transparent" }}>
                         <span aria-hidden="true" className="check-icon">
                           {done && <span className="check-done bv-pop"><Check size={15} style={{ color: "#fff" }} /></span>}
                           {running && <span className="spinner bv-spinner" />}
@@ -999,8 +999,8 @@ export default function Intake() {
               <span>{nFound} of {rows.length} details</span>
               <span>{pct}%</span>
             </div>
-            <div aria-hidden="true" style={{ marginTop: 8, height: 6, borderRadius: 999, background: "rgba(20,45,59,0.1)", overflow: "hidden" }}>
-              <span style={{ display: "block", height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #197C78, #6FD0C3)", transition: "width .6s cubic-bezier(.2,.7,.2,1)", width: `${pct}%` }} />
+            <div aria-hidden="true" style={{ marginTop: 8, height: 6, borderRadius: 999, background: "rgba(58,31,43,0.1)", overflow: "hidden" }}>
+              <span style={{ display: "block", height: "100%", borderRadius: 999, background: "linear-gradient(90deg, #6B2034, #B3C6DE)", transition: "width .6s cubic-bezier(.2,.7,.2,1)", width: `${pct}%` }} />
             </div>
             <dl style={{ margin: "18px 0 0", display: "flex", flexDirection: "column", gap: 2 }}>
               {rows.map((r) => (

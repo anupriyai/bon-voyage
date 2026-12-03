@@ -18,7 +18,7 @@ const matter = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteOrigin()),
-  title: "Bon Voyage — Your care journey, connected",
+  title: "Bon Voyage — Care abroad, planned in one place",
   description:
     "Explore care abroad with an AI-guided plan shaped around you, from understanding your options to coordinating travel, with a named coordinator alongside.",
 };

@@ -2,7 +2,8 @@ import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
+// Forward slashes: on Windows a backslash root breaks the "@/" alias below.
+const root = fileURLToPath(new URL("../", import.meta.url)).replace(/\\/g, "/");
 
 export default defineConfig({
   root,

@@ -10,7 +10,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. "Log in → Try a sample case" jumps straight into a filled-in case.
+Open http://localhost:3000 and choose **Try the walkthrough** (`/demo`). It runs entirely in the browser, so it needs no `.env.local`, database or sign-in. The signed-in journey (`/start`, `/case/*`, "Log in → Try a sample case") still needs PostgreSQL and Better Auth configured.
 
 Local development uses Webpack because the installed Turbopack development runtime still produces repeated reloads in the guided journey. `npm run launch` uses the same supported command. Use `npm run dev:turbo` only to investigate that issue; production builds are unchanged.
 
@@ -18,7 +18,8 @@ Local development uses Webpack because the installed Turbopack development runti
 
 | Route | Step |
 | --- | --- |
-| `/` | Public home page with the sample-journey globe |
+| `/` | Public home page: the pitch, and sample families that lead into the walkthrough |
+| `/demo` | **Walkthrough**, no database needed, in six steps: describe a situation (or pick a sample family) and it is mapped to the closest sample case, set budget and timing, rank priorities, compare the two best fits (or every option), choose who handles each task with the total updating, then see the journey. See [docs/demo-walkthrough.md](docs/demo-walkthrough.md) |
 | `/explore` | Public cancer-care search; clinic listings stay hidden until verified |
 | `/destinations`, `/treatments` | Worldwide country/territory directory and treatment catalogue |
 | `/explore/trip` | Trip planner route; unavailable while no clinic offers are verified |

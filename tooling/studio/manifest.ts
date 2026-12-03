@@ -1,7 +1,8 @@
 export interface StudioRoute { path: string; title: string; group: "Public" | "Account" | "Guided journey" | "Developer"; preview: boolean; state: string }
 /** Every app page has a manifest entry. Dynamic pages use a safe example path. */
 export const STUDIO_ROUTES: StudioRoute[] = [
-  { path: "/", title: "Home", group: "Public", preview: true, state: "Cancer care introduction and sample travel sketch" },
+  { path: "/", title: "Home", group: "Public", preview: true, state: "Cancer care introduction and sample-family walkthrough entry" },
+  { path: "/demo", title: "Walkthrough", group: "Public", preview: true, state: "Fictional sample cases; runs in the browser with no server calls" },
   { path: "/about", title: "About", group: "Public", preview: true, state: "Prototype status and roles" },
   { path: "/contact", title: "Help & contact", group: "Public", preview: true, state: "No staffed inbox" },
   { path: "/privacy", title: "Privacy", group: "Public", preview: true, state: "Prototype notice" },

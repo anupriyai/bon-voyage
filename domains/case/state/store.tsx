@@ -10,15 +10,16 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { authClient } from "@/domains/account/client";
 import { CaseSync, mergeSavedCases, type SavedCase } from "./sync";
 import {
-  DEFAULT_PRIORITIES,
   emptyIntake,
   recordsFor,
   COORDINATOR,
   type Intake,
 } from "@/domains/case/data/catalogue";
+import { DEMO_CASE_BY_ID } from "@/domains/case/data/demoCases";
 import {
   buildPlan,
   applyFlightCost,
@@ -53,30 +54,8 @@ function sampleState(id: string, email: string): CaseState {
     sample: true,
     createdAt: now.toISOString(),
     draftStep: 5,
-    intake: {
-      forWhom: "family",
-      patientName: "Yousef Al-Masri",
-      age: "68",
-      relationship: "Son",
-      patientRelation: "father",
-      managerName: "Omar",
-      patientSeesAll: true,
-      email,
-      phone: "",
-      contactVia: "email",
-      diagnosis: "colon",
-      diagnosisOther: "",
-      stage: "3",
-      origin: "jordan",
-      originOther: "",
-      originCity: "Irbid",
-      languages: ["arabic"],
-      priorities: [...DEFAULT_PRIORITIES],
-      budget: "25-50",
-      insurance: "self",
-      destinations: ["home", "gulf", "levant", "turkey", "europe"],
-      timeline: "month",
-    },
+    // The same fictional family as the walkthrough's first sample case.
+    intake: { ...DEMO_CASE_BY_ID.yousef.intake, email },
     records: {
       "colon.ct": { files: [f("ct-chest-abdomen-pelvis.pdf", 4_200_000, 9, "28 Sep 2026")] },
       "colon.scope": { files: [f("colonoscopy-report.pdf", 1_900_000, 9, "10 Sep 2026")] },
@@ -204,8 +183,28 @@ interface Ctx {
 
 const CaseContext = createContext<Ctx | null>(null);
 
+interface AuthSnapshot {
+  data: { user: { id: string; email: string } } | null;
+  isPending: boolean;
+  error: unknown;
+}
+
+/** Routes that must work with no server or database: the public walkthrough. */
+const OFFLINE_ROUTES = ["/demo"];
+const isOfflineRoute = (path: string | null) => !!path && OFFLINE_ROUTES.some((r) => path === r || path.startsWith(`${r}/`));
+
+/** Subscribing to the session fetches it from the server, so offline routes never mount this. */
+function SessionSource({ onChange }: { onChange: (snapshot: AuthSnapshot) => void }) {
+  const { data, isPending, error } = authClient.useSession();
+  useEffect(() => onChange({ data: data ?? null, isPending, error }), [data, isPending, error, onChange]);
+  return null;
+}
+
 export function CaseProvider({ children }: { children: ReactNode }) {
-  const { data: authSession, isPending, error: authError } = authClient.useSession();
+  const offline = isOfflineRoute(usePathname());
+  // Offline routes keep the last known session rather than fetching one.
+  const [auth, setAuth] = useState<AuthSnapshot>({ data: null, isPending: true, error: null });
+  const { data: authSession, isPending, error: authError } = auth;
   const session = authSession?.user ? { id: authSession.user.id, email: authSession.user.email } : null;
   const accountId = session?.id ?? "guest";
   const [store, setStore] = useState<Store>(emptyStore);
@@ -492,7 +491,7 @@ export function CaseProvider({ children }: { children: ReactNode }) {
     [state, active, ready, session?.id, session?.email, saveStatus, saveNow, reloadCases, myCases, draft, update, patch, setIntake, startDraft, openCase, deleteCase, logout, loadSample, chatOpen, chatDraft, openChat, closeChat, sendChat],
   );
 
-  return <CaseContext.Provider value={value}>{children}</CaseContext.Provider>;
+  return <CaseContext.Provider value={value}>{!offline && <SessionSource onChange={setAuth} />}{children}</CaseContext.Provider>;
 }
 
 export function useCase(): Ctx {

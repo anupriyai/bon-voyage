@@ -16,7 +16,7 @@ const SEND_STEPS: [string, string][] = [
   ["Plain-language reports", "Each writes back separately"],
   ["Report and video call", "With the panel lead, interpreter included"],
 ];
-const COLORS = ["#F3AE78", "#6FD0C3", "#c9d9d3"];
+const COLORS = ["#E3C48F", "#B3C6DE", "#c9d0d9"];
 
 export default function SecondOpinionPage() {
   const { state, patch } = useCase();
@@ -90,7 +90,7 @@ export default function SecondOpinionPage() {
           {step === 0 && (
             <div>
               <div style={{ marginTop: 26, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 12 }}>
-                <button type="button" className="tile bv-tile bv-in" onClick={() => setStep(1)} style={{ position: "relative", gap: 6, padding: 22, minHeight: 170, borderRadius: 22, borderColor: "rgba(111,208,195,0.6)", background: "rgba(111,208,195,0.08)" }}>
+                <button type="button" className="tile bv-tile bv-in" onClick={() => setStep(1)} style={{ position: "relative", gap: 6, padding: 22, minHeight: 170, borderRadius: 22, borderColor: "rgba(179,198,222,0.6)", background: "rgba(179,198,222,0.08)" }}>
                   <span style={{ position: "absolute", top: -11, right: 16, fontSize: 12, fontWeight: 500, padding: "2px 10px", borderRadius: 999, background: "var(--mint)", color: "var(--navy)" }}>AI suggests</span>
                   <span style={{ fontSize: 22, fontWeight: 500 }}>Yes, request it</span>
                   <span className="sub" style={{ fontSize: 15 }}>Panel of three specialists · report in about 5 working days</span>
@@ -141,7 +141,7 @@ export default function SecondOpinionPage() {
                   <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                     {checks.map((c, k) => (
                       <li key={c.title} className="bv-in" style={{ display: "flex", gap: 12, alignItems: "flex-start", animationDelay: `${k * 0.1}s` }}>
-                        <span className="avatar" aria-hidden="true" style={{ width: 28, height: 28, fontSize: 14, background: c.ok ? "var(--teal)" : "rgba(243,174,120,0.2)", color: c.ok ? "#fff" : "var(--rust)" }}>
+                        <span className="avatar" aria-hidden="true" style={{ width: 28, height: 28, fontSize: 14, background: c.ok ? "var(--teal)" : "rgba(227,196,143,0.2)", color: c.ok ? "#fff" : "var(--rust)" }}>
                           {c.ok ? <Check size={14} /> : "!"}
                         </span>
                         <div style={{ flex: 1, minWidth: 0 }}>
@@ -162,7 +162,7 @@ export default function SecondOpinionPage() {
               {sent && (
                 <div className="bv-in" style={{ marginTop: 18, display: "inline-flex", alignItems: "center", gap: 14, padding: "14px 20px 14px 14px", borderRadius: 999, background: "var(--surface-raised)", color: "var(--navy)" }}>
                   <span aria-hidden="true" style={{ position: "relative", display: "inline-flex", width: 40, height: 40 }}>
-                    <span className="bv-burst" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "rgba(25,124,120,0.35)" }} />
+                    <span className="bv-burst" style={{ position: "absolute", inset: 0, borderRadius: 999, background: "rgba(107,32,52,0.35)" }} />
                     <span className="check-done bv-pop" style={{ position: "relative", width: 40, height: 40 }}>
                       <Check size={18} style={{ color: "#fff" }} />
                     </span>
@@ -237,8 +237,8 @@ export default function SecondOpinionPage() {
             return (
               <li key={title} style={{ display: "flex", gap: 12 }}>
                 <div style={{ display: "flex", flexDirection: "column", alignItems: "center", width: 14, flex: "none" }}>
-                  <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 999, transition: "background-color .3s ease", background: done ? "var(--mint)" : running ? "var(--sand)" : "transparent", border: done || running ? 0 : "2px solid rgba(20,45,59,0.3)", boxShadow: running ? "0 0 0 4px rgba(243,174,120,0.25)" : "none" }} />
-                  {k < 3 && <span aria-hidden="true" style={{ width: 2, flex: 1, minHeight: 14, background: done ? "var(--mint)" : "rgba(20,45,59,0.15)" }} />}
+                  <span aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 999, transition: "background-color .3s ease", background: done ? "var(--mint)" : running ? "var(--sand)" : "transparent", border: done || running ? 0 : "2px solid rgba(58,31,43,0.3)", boxShadow: running ? "0 0 0 4px rgba(227,196,143,0.25)" : "none" }} />
+                  {k < 3 && <span aria-hidden="true" style={{ width: 2, flex: 1, minHeight: 14, background: done ? "var(--mint)" : "rgba(58,31,43,0.15)" }} />}
                 </div>
                 <div style={{ paddingBottom: 12, fontSize: 14, color: lit ? "var(--navy)" : "var(--muted)" }}>{title}</div>
               </li>

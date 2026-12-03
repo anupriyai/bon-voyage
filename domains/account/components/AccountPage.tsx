@@ -89,7 +89,7 @@ export default function AccountPage() {
                   <div style={{ fontSize: 14, color: "var(--muted)" }}>{managedLine(c.intake)}</div>
                   <div style={{ marginTop: 10, display: "flex", gap: 4, alignItems: "center" }} aria-label={`Step ${phaseIndex(c) + 1} of ${PHASES.length}`}>
                     {PHASES.map((p, n) => (
-                      <span key={p.label} style={{ height: 6, flex: 1, maxWidth: 48, borderRadius: 999, background: n < phaseIndex(c) ? "var(--mint)" : n === phaseIndex(c) ? "var(--sand)" : "rgba(20,45,59,0.15)" }} />
+                      <span key={p.label} style={{ height: 6, flex: 1, maxWidth: 48, borderRadius: 999, background: n < phaseIndex(c) ? "var(--mint)" : n === phaseIndex(c) ? "var(--sand)" : "rgba(58,31,43,0.15)" }} />
                     ))}
                   </div>
                   <div style={{ marginTop: 6, fontSize: 14 }}>

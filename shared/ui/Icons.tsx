@@ -141,12 +141,21 @@ export const PauseIcon = ({ size = 16 }: { size?: number }) => (
   </svg>
 );
 
-export function Logo({ size = 32, light = false }: { size?: number; light?: boolean }) {
+/** A leaf pointing up from (0,0): length l, half-width w. */
+const leaf = (l: number, w: number) => `M0 0C${w * 0.9} ${-l * 0.25} ${w * 0.75} ${-l * 0.8} 0 ${-l}C${-w * 0.75} ${-l * 0.8} ${-w * 0.9} ${-l * 0.25} 0 0Z`;
+
+/** The Bon Voyage butterfly: four petals (sand, burgundy, light and steel blue) with a plane climbing the burgundy one. */
+export function Logo({ size = 32 }: { size?: number; light?: boolean }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 34 34" fill="none" aria-hidden="true">
-      <circle cx="13" cy="17" r="8.5" stroke={light ? "#6FD0C3" : "#197C78"} strokeWidth="2.2" />
-      <circle cx="21" cy="17" r="8.5" stroke={light ? "#F7F4EC" : "#142D3B"} strokeWidth="2.2" />
-      <circle cx="27.5" cy="8" r="2.6" fill="#F3AE78" />
+    <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden="true">
+      <path d={leaf(40, 14)} transform="translate(45 52) rotate(-62)" fill="#EAD3AC" />
+      <path d={leaf(40, 14)} transform="translate(45 57) rotate(-145)" fill="#B3C6DE" />
+      <path d={leaf(42, 15)} transform="translate(50 57) rotate(140)" fill="#8299B2" />
+      <g transform="translate(48 56) rotate(38)">
+        <path d={leaf(58, 19)} fill="#6B2034" />
+        <path d="M-1 -3C-4 -18 -1 -31 3 -41" stroke="#fff" strokeWidth="3.4" strokeLinecap="round" />
+        <path transform="translate(5 -46) rotate(14) scale(.95)" fill="#fff" d="M0 -6C.9 -6 1.2 -4.8 1.2 -3.6V-1.2L7 2.2V3.6L1.2 1.8V4.8L3 6.2V7.2L0 6.4L-3 7.2V6.2L-1.2 4.8V1.8L-7 3.6V2.2L-1.2 -1.2V-3.6C-1.2 -4.8 -.9 -6 0 -6Z" />
+      </g>
     </svg>
   );
 }

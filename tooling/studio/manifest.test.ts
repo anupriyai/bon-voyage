@@ -10,7 +10,8 @@ function pages(dir: string): string[] {
     return entry.isDirectory() ? pages(path) : entry.name === "page.tsx" ? [path] : [];
   });
 }
-const routeFor = (file: string) => "/" + relative(root, file).replace(/\/page\.tsx$/, "").split("/").filter(Boolean).join("/");
+// Forward slashes so Windows paths read as routes too.
+const routeFor = (file: string) => "/" + relative(root, file).replace(/\\/g, "/").replace(/\/page\.tsx$/, "").split("/").filter(Boolean).join("/");
 const matches = (pattern: string, path: string) => new RegExp("^" + pattern.replace(/\[[^/]+\]/g, "[^/]+") + "$").test(path);
 describe("developer studio route inventory", () => {
   it("lists every page route once, including dynamic and private routes", () => {

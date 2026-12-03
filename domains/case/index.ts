@@ -1,5 +1,7 @@
 // Browser-safe public surface. Server handlers and database code stay out of this entry point.
 export * from "./data/catalogue";
+export * from "./data/demoCases";
+export * from "./model/demo";
 export * from "./model/engine";
 export * from "./model/assistant";
 export * from "./state/store";

@@ -24,7 +24,7 @@ async function deliverAuthLink({ email, url, subject }: { email: string; url: st
   await sendEmail({ to: email, subject, text: `Open this one-time Bon Voyage verification link: ${url}`, key: `auth-link/${createHash("sha256").update(url).digest("hex")}` });
 }
 
-export const auth = betterAuth({
+const createAuth = () => betterAuth({
   advanced: { useSecureCookies: process.env.NODE_ENV === "production" },
   session: { expiresIn: 12 * 60 * 60, updateAge: 60 * 60, cookieCache: { enabled: false } },
   rateLimit: {
@@ -47,6 +47,18 @@ export const auth = betterAuth({
   },
   emailVerification: { expiresIn: 300, sendVerificationEmail: async ({ user, url }) => deliverAuthLink({ email: user.email, url, subject: "Verify your Bon Voyage email address" }) },
   plugins: [magicLink({ sendMagicLink: ({ email, url }) => deliverAuthLink({ email, url, subject: "Sign in to Bon Voyage" }), storeToken: "hashed", expiresIn: 300 }), passkey({ authenticatorSelection: { userVerification: "required" } }), nextCookies()],
+});
+
+type Auth = ReturnType<typeof createAuth>;
+let instance: Auth | undefined;
+const real = () => (instance ??= createAuth());
+/**
+ * Built on first use, not on import: pages that only import this module (such as /start in development)
+ * keep working without DATABASE_URL. The configuration is unchanged.
+ */
+export const auth = new Proxy({} as Auth, {
+  get: (_, key) => Reflect.get(real(), key),
+  has: (_, key) => Reflect.has(real(), key),
 });
 
 /** The signed-in user as an audit actor, or null when signed out. */

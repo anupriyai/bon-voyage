@@ -14,6 +14,7 @@ import {
   type StageId,
   type TimelineId,
 } from "@/domains/case/data/catalogue";
+import { DEMO_CASE_BY_ID } from "@/domains/case/data/demoCases";
 import type { OptionResult, Plan } from "@/domains/case/model/engine";
 import { round10 } from "@/shared/lib/format";
 
@@ -43,8 +44,7 @@ export interface Found {
   dest?: Hit<HospitalId[]>;
 }
 
-export const SAMPLE_STORY =
-  "My father Yousef Al-Masri is 68 and was diagnosed with stage 3 colon cancer last month. We live in Irbid, Jordan, and he only speaks Arabic. We would like him to start treatment within a month if possible. We can pay around $40,000 ourselves. I’m his son, Omar.";
+export const SAMPLE_STORY = DEMO_CASE_BY_ID.yousef.story;
 
 export const STARTERS = [
   "My father has stage 3 colon cancer",

@@ -78,11 +78,11 @@ export default function OptionsPage() {
   const prios = (
     <div role="group" aria-label="Your priorities, most important first" style={{ marginTop: 22, display: "flex", flexWrap: "wrap", gap: 8 }}>
       {i.priorities.map((p, k) => (
-        <span key={`${p}${swap}`} className="bv-swap" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: k ? "4px 4px 4px 10px" : "4px 14px 4px 10px", borderRadius: 999, background: "rgba(20,45,59,0.08)", border: "1px solid rgba(20,45,59,0.14)", fontSize: 15, fontWeight: 600 }}>
+        <span key={`${p}${swap}`} className="bv-swap" style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: k ? "4px 4px 4px 10px" : "4px 14px 4px 10px", borderRadius: 999, background: "rgba(58,31,43,0.08)", border: "1px solid rgba(58,31,43,0.14)", fontSize: 15, fontWeight: 600 }}>
           <span className="badge" style={{ minWidth: 22, height: 22, fontSize: 12 }}>{k + 1}</span>
           {SHORT[p]}
           {k > 0 && (
-            <button type="button" onClick={() => moveUp(k)} aria-label={`Move ${SHORT[p]} up`} style={{ width: 32, height: 32, borderRadius: 999, border: 0, background: "rgba(20,45,59,0.12)", color: "var(--teal-ink)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+            <button type="button" onClick={() => moveUp(k)} aria-label={`Move ${SHORT[p]} up`} style={{ width: 32, height: 32, borderRadius: 999, border: 0, background: "rgba(58,31,43,0.12)", color: "var(--teal-ink)", cursor: "pointer", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
               <ChevronUp size={14} />
             </button>
           )}
@@ -105,7 +105,7 @@ export default function OptionsPage() {
                       <span style={{ width: 20, flex: "none", fontWeight: 500, color: "var(--muted-2)" }}>{k + 1}</span>
                       <span style={{ width: 84, flex: "none", fontWeight: 500 }}>{o.hospital.city}</span>
                       <div style={{ flex: 1, height: 28, position: "relative", minWidth: 60 }}>
-                        <span className="bv-grow" style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 8, transition: "width .8s cubic-bezier(.2,.7,.2,1)", width: `${(o.totals.expected / maxT) * 100}%`, background: o.budget.status === "above" ? "repeating-linear-gradient(135deg, #F3AE78 0 8px, #F7C9A2 8px 16px)" : "linear-gradient(90deg, #197C78, #6FD0C3)" }} />
+                        <span className="bv-grow" style={{ position: "absolute", left: 0, top: 0, bottom: 0, borderRadius: 8, transition: "width .8s cubic-bezier(.2,.7,.2,1)", width: `${(o.totals.expected / maxT) * 100}%`, background: o.budget.status === "above" ? "repeating-linear-gradient(135deg, #E3C48F 0 8px, #EAD3AC 8px 16px)" : "linear-gradient(90deg, #6B2034, #B3C6DE)" }} />
                         {budgetPct !== null && (
                           <span aria-hidden="true" style={{ position: "absolute", top: -7, bottom: -7, left: `${budgetPct}%`, width: 2, background: "var(--sand)", zIndex: 2 }}>
                             {k === 0 && <span style={{ position: "absolute", top: -20, left: 6, whiteSpace: "nowrap", fontSize: 12, fontWeight: 500, color: "var(--rust)" }}>Budget · up to {money(budgetMax!)}</span>}
@@ -119,7 +119,7 @@ export default function OptionsPage() {
                 </ol>
                 <div style={{ marginTop: 14, display: "flex", flexWrap: "wrap", gap: 16, fontSize: 13, color: "var(--muted)" }}>
                   <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><span style={{ width: 12, height: 12, borderRadius: 3, background: "var(--mint)" }} />Within budget</span>
-                  <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><span style={{ width: 12, height: 12, borderRadius: 3, background: "repeating-linear-gradient(135deg, #F3AE78 0 3px, #F7C9A2 3px 6px)" }} />Above budget</span>
+                  <span style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><span style={{ width: 12, height: 12, borderRadius: 3, background: "repeating-linear-gradient(135deg, #E3C48F 0 3px, #EAD3AC 3px 6px)" }} />Above budget</span>
                   <span>% = fit with your priorities (planning score, not a clinical rating)</span>
                 </div>
               </div>
@@ -140,7 +140,7 @@ export default function OptionsPage() {
                       </span>
                       <span style={{ fontSize: 19, fontWeight: 500 }}>{o.hospital.city}</span>
                       <span style={{ fontSize: 15, fontWeight: 500 }}>{money(o.totals.expected)}</span>
-                      <span className="pill" style={{ fontSize: 12, padding: "2px 8px", ...(within ? (on ? { background: "var(--sage)", color: "var(--teal-ink)" } : { background: "rgba(111,208,195,0.16)", color: "var(--teal-ink)" }) : on ? { background: "#FCE7D6", color: "var(--rust)" } : { background: "rgba(243,174,120,0.18)", color: "var(--rust)" }) }}>
+                      <span className="pill" style={{ fontSize: 12, padding: "2px 8px", ...(within ? (on ? { background: "var(--sage)", color: "var(--teal-ink)" } : { background: "rgba(179,198,222,0.16)", color: "var(--teal-ink)" }) : on ? { background: "#F5EAD6", color: "var(--rust)" } : { background: "rgba(227,196,143,0.18)", color: "var(--rust)" }) }}>
                         {o.budget.status === "unknown" ? "No budget set" : within ? "Within budget" : "Over budget"}
                       </span>
                     </button>
@@ -156,7 +156,7 @@ export default function OptionsPage() {
                     </div>
                     <div style={{ fontSize: 14, color: "var(--muted)" }}>Expected {money(so.totals.expected)} · range {money(so.totals.low)}–{money(so.totals.high).replace(/^[^0-9]+/, "")}</div>
                   </div>
-                  <div style={{ marginTop: 14, padding: "14px 16px", borderRadius: 16, background: "rgba(111,208,195,0.1)" }}>
+                  <div style={{ marginTop: 14, padding: "14px 16px", borderRadius: 16, background: "rgba(179,198,222,0.1)" }}>
                     <div className="eyebrow" style={{ letterSpacing: "0.08em", color: "var(--teal-ink)" }}>Why it fits · AI</div>
                     <div style={{ marginTop: 4 }}>{explain.why}</div>
                     <div style={{ marginTop: 6, fontSize: 15, color: "var(--rust)" }}>
@@ -199,7 +199,7 @@ export default function OptionsPage() {
               </div>
               <ul style={{ margin: "14px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 6, fontSize: 15 }}>
                 {viewLines(so, view).map((l, k) => (
-                  <li key={l.id} className="bv-in" style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(20,45,59,0.08)", animationDelay: `${k * 0.06}s` }}>
+                  <li key={l.id} className="bv-in" style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "6px 0", borderBottom: "1px solid rgba(58,31,43,0.08)", animationDelay: `${k * 0.06}s` }}>
                     <span style={{ color: "var(--ink-soft)" }}>{l.label}</span>
                     <span style={{ fontWeight: 500 }}>{money(l.amount)}</span>
                   </li>
@@ -242,7 +242,7 @@ export default function OptionsPage() {
 
       <aside aria-label="Your choice so far" className="panel bv-in" style={{ animationDelay: ".2s" }}>
         <h2>Your choice so far</h2>
-        <div key={sel ?? "none"} className={sel ? "bv-flash" : ""} style={{ marginTop: 14, padding: 16, borderRadius: 18, background: "rgba(20,45,59,0.06)" }}>
+        <div key={sel ?? "none"} className={sel ? "bv-flash" : ""} style={{ marginTop: 14, padding: 16, borderRadius: 18, background: "rgba(58,31,43,0.06)" }}>
           <div className="eyebrow" style={{ color: "var(--rust)" }}>Current pick</div>
           <div style={{ fontSize: 20, fontWeight: 500, marginTop: 2 }}>{so ? so.hospital.city : "Not chosen yet"}</div>
           <div style={{ fontSize: 14, color: "var(--muted)" }}>
@@ -253,7 +253,7 @@ export default function OptionsPage() {
         <ol style={{ margin: "8px 0 0", padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 4 }}>
           {i.priorities.map((p, k) => (
             <li key={`${p}${swap}`} className="bv-swap" style={{ display: "flex", gap: 10, alignItems: "center", padding: "5px 8px", borderRadius: 10, fontSize: 15 }}>
-              <span className="badge" style={{ minWidth: 20, height: 20, fontSize: 12, background: "rgba(111,208,195,0.18)", color: "var(--teal-ink)" }}>{k + 1}</span>
+              <span className="badge" style={{ minWidth: 20, height: 20, fontSize: 12, background: "rgba(179,198,222,0.18)", color: "var(--teal-ink)" }}>{k + 1}</span>
               {PRIORITY_BY_ID[p].label}
             </li>
           ))}

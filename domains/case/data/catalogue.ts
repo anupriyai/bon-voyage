@@ -446,8 +446,22 @@ export const PANEL: {
   { initials: "KS", name: "Dr. Kamal Shaheen", role: "oncologist", org: "Bosphorus Oncology Institute, Istanbul", years: 16, cases: 0, independent: true },
 ];
 
-export const SECOND_OPINION_FEE = 450;
-export const COORDINATION_FEE = 1950;
+/**
+ * What a family pays Bon Voyage (from the business model). Treatment, flights and hotels are billed directly.
+ * Core navigation plans the trip and the handoff home; extended adds support on the ground during the stay.
+ */
+export const SERVICE_FEES = {
+  orientation: 0,
+  opinion: 200,
+  /** Of the opinion fee, the part that goes straight to the specialist. */
+  opinionToSpecialist: 110,
+  core: 600,
+  extended: 1000,
+} as const;
+
+export const SECOND_OPINION_FEE = SERVICE_FEES.opinion;
+/** The signed-in plan assumes full (extended) navigation. */
+export const COORDINATION_FEE = SERVICE_FEES.extended;
 
 /* ---------- Medical records checklist ---------- */
 

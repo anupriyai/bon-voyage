@@ -25,7 +25,7 @@ export function JourneyCTA() {
 }
 export function SiteFooter() {
   return <footer className="site-footer"><div className="home-shell site-footer-main">
-    <div className="site-footer-brand"><Link href="/" className="brand"><Logo size={30} /><span>Bon Voyage</span></Link><p>Your care journey, connected.<br />Clearer options. A plan shaped around you.</p><Link href="/start" className="home-text-link">Start your journey <Arrow size={16} /></Link></div>
+    <div className="site-footer-brand"><Link href="/" className="brand"><Logo size={30} /><span>Bon Voyage</span></Link><p>Care abroad, planned in one place.<br />Independent: we work for families, not hospitals.</p><Link href="/start" className="home-text-link">Start your journey <Arrow size={16} /></Link></div>
     <div><h2>Explore</h2><Link href="/explore">Cancer care directory</Link><Link href="/destinations">All destinations</Link><Link href="/treatments">Cancer care topics</Link><Link href="/how-it-works">How it works</Link><Link href="/about">About us</Link><Link href="/#faq">Common questions</Link></div>
     <div><h2>Your journey</h2><Link href="/start">Tell your story</Link><Link href="/account">Saved journeys</Link><Link href="/contact">Help & contact</Link><Link href="/privacy">Privacy & your information</Link></div>
   </div><div className="home-shell site-footer-bottom"><p>Bon Voyage · Care decisions belong to you and your clinicians.</p><p>Prototype · providers, care prices and visa examples are illustrative.</p></div></footer>;

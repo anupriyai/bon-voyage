@@ -193,9 +193,9 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
 
       ctx.clearRect(0, 0, W, H);
       let g = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
-      g.addColorStop(0, "rgba(111,208,195,0.04)");
-      g.addColorStop(0.45, "rgba(25,124,120,0.02)");
-      g.addColorStop(1, "rgba(25,124,120,0)");
+      g.addColorStop(0, "rgba(179,198,222,0.04)");
+      g.addColorStop(0.45, "rgba(107,32,52,0.02)");
+      g.addColorStop(1, "rgba(107,32,52,0)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
@@ -204,7 +204,7 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
       g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
       g.addColorStop(0, "#fcfdf9");
       g.addColorStop(0.6, "#eaf2ec");
-      g.addColorStop(1, "#d7e7df");
+      g.addColorStop(1, "#d7dee7");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -229,7 +229,7 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
       };
 
       if (data) {
-        lines(data.grat, "rgba(25,124,120,0.12)", s);
+        lines(data.grat, "rgba(107,32,52,0.12)", s);
         const buckets: number[][] = [[], [], [], []];
         for (let i = 0; i < data.lon.length; i++) {
           const dl = data.lon[i] - l0;
@@ -243,23 +243,23 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
         const alphas = [0.22, 0.35, 0.48, 0.62];
         buckets.forEach((arr, b) => {
           const sz = (1.4 + b * 0.3) * s;
-          ctx.fillStyle = `rgba(25,124,120,${alphas[b]})`;
+          ctx.fillStyle = `rgba(107,32,52,${alphas[b]})`;
           ctx.beginPath();
           for (let i = 0; i < arr.length; i += 2) ctx.rect(arr[i] - sz / 2, arr[i + 1] - sz / 2, sz, sz);
           ctx.fill();
         });
-        lines(data.coasts, "rgba(25,124,120,0.27)", 1.1 * s);
+        lines(data.coasts, "rgba(107,32,52,0.27)", 1.1 * s);
       }
 
       g = ctx.createRadialGradient(cx - R * 0.45, cy - R * 0.5, R * 0.2, cx, cy, R * 1.05);
       g.addColorStop(0, "rgba(255,255,255,0.07)");
       g.addColorStop(0.55, "rgba(0,0,0,0)");
-      g.addColorStop(1, "rgba(25,80,65,0.08)");
+      g.addColorStop(1, "rgba(58,31,43,0.08)");
       ctx.fillStyle = g;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
       ctx.fill();
-      ctx.strokeStyle = "rgba(25,124,120,0.16)";
+      ctx.strokeStyle = "rgba(107,32,52,0.16)";
       ctx.lineWidth = 1.2 * s;
       ctx.beginPath();
       ctx.arc(cx, cy, R, 0, Math.PI * 2);
@@ -312,9 +312,9 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
         const q = proj(end[0], end[1], end[2]);
         if (q[2] > 0) hits.current.push({ i, x: q[0] / dpr, y: q[1] / dpr });
         if (i === ai || !P.showAll) return;
-        if (P.showAll) drawArc(A.pts, A.pts.length - 1, "rgba(111,208,195,0.04)", 1.3 * s);
+        if (P.showAll) drawArc(A.pts, A.pts.length - 1, "rgba(179,198,222,0.04)", 1.3 * s);
         if (q[2] > 0.05) {
-          ctx.fillStyle = "#6FD0C3";
+          ctx.fillStyle = "#B3C6DE";
           ctx.beginPath();
           ctx.arc(q[0], q[1], 3.6 * s, 0, Math.PI * 2);
           ctx.fill();
@@ -323,7 +323,7 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
           ctx.stroke();
           if (P.labels && q[2] > 0.25) {
             ctx.font = font(600, 7.6);
-            ctx.fillStyle = `rgba(20,45,59,${Math.min(1, q[2] * 1.4)})`;
+            ctx.fillStyle = `rgba(58,31,43,${Math.min(1, q[2] * 1.4)})`;
             ctx.textBaseline = "middle";
             ctx.fillText(r.bLabel, q[0] + 8 * s, q[1]);
           }
@@ -337,39 +337,39 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
         const prog = still ? 1 : Math.min(1, since / 1500);
         const upto = Math.max(1, Math.round(N * (1 - Math.pow(1 - prog, 3))));
         ctx.save();
-        ctx.shadowColor = "rgba(243,174,120,0.8)";
+        ctx.shadowColor = "rgba(227,196,143,0.8)";
         ctx.shadowBlur = 0;
-        drawArc(pts, upto, "#F3AE78", 2.8 * s);
-        if (!still) drawArc(pts, upto, "rgba(25,124,120,0.5)", 1.2 * s, [2 * s, 14 * s]);
+        drawArc(pts, upto, "#E3C48F", 2.8 * s);
+        if (!still) drawArc(pts, upto, "rgba(107,32,52,0.5)", 1.2 * s, [2 * s, 14 * s]);
         ctx.restore();
 
 
         const o = proj(pts[0][0], pts[0][1], pts[0][2]);
         const e = proj(pts[N][0], pts[N][1], pts[N][2]);
         if (o[2] > 0) {
-          ctx.fillStyle = "#197c78";
+          ctx.fillStyle = "#6b2034";
           ctx.beginPath();
           ctx.arc(o[0], o[1], 4.5 * s, 0, Math.PI * 2);
           ctx.fill();
-          if (P.labels) pill(act.aLabel, o[0], o[1], "#ffffff", "#142D3B", o[0] > e[0] ? "right" : "left");
+          if (P.labels) pill(act.aLabel, o[0], o[1], "#ffffff", "#3A1F2B", o[0] > e[0] ? "right" : "left");
         }
         if (e[2] > 0) {
           for (let k = 0; k < (still ? 0 : 1); k++) {
             const ph = (now / 1800 + k * 0.5) % 1;
-            ctx.strokeStyle = `rgba(243,174,120,${(1 - ph) * 0.9})`;
+            ctx.strokeStyle = `rgba(227,196,143,${(1 - ph) * 0.9})`;
             ctx.lineWidth = 2 * s;
             ctx.beginPath();
             ctx.arc(e[0], e[1], (5 + ph * 22) * s, 0, Math.PI * 2);
             ctx.stroke();
           }
-          ctx.fillStyle = "#F3AE78";
+          ctx.fillStyle = "#E3C48F";
           ctx.beginPath();
           ctx.arc(e[0], e[1], 5.5 * s, 0, Math.PI * 2);
           ctx.fill();
           ctx.strokeStyle = "#ffffff";
           ctx.lineWidth = 2 * s;
           ctx.stroke();
-          if (P.labels) pill(act.bLabel, e[0], e[1], "#ffffff", "#142D3B", o[0] > e[0] ? "left" : "right");
+          if (P.labels) pill(act.bLabel, e[0], e[1], "#ffffff", "#3A1F2B", o[0] > e[0] ? "left" : "right");
         }
 
         if (prog >= 1 && P.plane) {
@@ -410,7 +410,7 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
             ctx.shadowColor = "rgba(0,0,0,0.45)";
             ctx.shadowBlur = 8;
             ctx.shadowOffsetY = 3;
-            ctx.fillStyle = "#197C78";
+            ctx.fillStyle = "#6B2034";
             ctx.beginPath();
             const shape = [13, 0, 9, -1.6, 2, -1.8, -3, -10, -6, -10, -3, -1.8, -9, -1.6, -11.5, -5, -13.5, -5, -12, 0, -13.5, 5, -11.5, 5, -9, 1.6, -3, 1.8, -6, 10, -3, 10, 2, 1.8, 9, 1.6];
             ctx.moveTo(shape[0], shape[1]);
@@ -418,7 +418,7 @@ export default function Globe({ routes, active, onPick, labels = true, showAll =
             ctx.closePath();
             ctx.fill();
             ctx.shadowColor = "transparent";
-            ctx.fillStyle = "#F3AE78";
+            ctx.fillStyle = "#E3C48F";
             ctx.beginPath();
             ctx.arc(-12.6, 0, 1.4, 0, Math.PI * 2);
             ctx.fill();
