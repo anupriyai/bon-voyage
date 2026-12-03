@@ -3,6 +3,10 @@ RegenVen 2.0 Startup Prototype
 
 An AI-guided care-travel journey: a family describes the situation in their own words, and an assistant turns it into a case, then walks them through records, a second opinion, hospital options, a plan and travel prep, with a named coordinator one tap away.
 
+![The /demo walkthrough with Noura's sample case: the story is read, limits and priorities are changed, all five options are compared, two savings lower the total, and the journey opens](docs/demo-walkthrough.gif)
+
+*The `/demo` walkthrough with a fictional sample family, about 20 seconds.*
+
 ## Run it
 
 ```bash
